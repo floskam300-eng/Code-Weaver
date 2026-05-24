@@ -27,9 +27,11 @@ export default function NewTeacherScreen() {
   const { statuses } = useStatuses();
 
   const [name, setName] = useState("");
+  const [nameError, setNameError] = useState("");
   const [subject, setSubject] = useState("");
   const [centerName, setCenterName] = useState("");
   const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [assistantName, setAssistantName] = useState("");
   const [assistantPhone, setAssistantPhone] = useState("");
   const [statusId, setStatusId] = useState<number | null>(
@@ -37,21 +39,27 @@ export default function NewTeacherScreen() {
   );
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const validate = () => {
-    const e: Record<string, string> = {};
-    if (!name.trim()) e.name = "الاسم مطلوب";
-    if (!phone.trim()) e.phone = "رقم الهاتف مطلوب";
-    return e;
+  const validate = (): boolean => {
+    let valid = true;
+    if (!name.trim()) {
+      setNameError("الاسم مطلوب");
+      valid = false;
+    } else {
+      setNameError("");
+    }
+    if (!phone.trim()) {
+      setPhoneError("رقم الهاتف مطلوب");
+      valid = false;
+    } else {
+      setPhoneError("");
+    }
+    return valid;
   };
 
   const handleSave = async () => {
-    const e = validate();
-    if (Object.keys(e).length > 0) {
-      setErrors(e);
-      return;
-    }
+    if (!validate()) return;
+
     setSaving(true);
     try {
       await addTeacher({
@@ -66,8 +74,8 @@ export default function NewTeacherScreen() {
       });
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       router.back();
-    } catch (err) {
-      Alert.alert("خطأ", "فشل حفظ بيانات المعلم.");
+    } catch (err: any) {
+      Alert.alert("خطأ", err?.message ?? "فشل حفظ بيانات المعلم. حاول مجدداً.");
     } finally {
       setSaving(false);
     }
@@ -123,27 +131,30 @@ export default function NewTeacherScreen() {
           value={name}
           onChangeText={(t) => {
             setName(t);
-            setErrors((e) => ({ ...e, name: "" }));
+            if (t.trim()) setNameError("");
           }}
           placeholder="مثال: أحمد حسن"
-          error={errors.name}
+          error={nameError}
           autoCapitalize="words"
+          maxLength={100}
         />
 
         <FormField
           label="المادة الدراسية"
           value={subject}
           onChangeText={setSubject}
-          placeholder="مثال: الرياضيات"
+          placeholder="مثال: الرياضيات (اختياري)"
           autoCapitalize="words"
+          maxLength={100}
         />
 
         <FormField
           label="اسم السنتر / المركز"
           value={centerName}
           onChangeText={setCenterName}
-          placeholder="مثال: سنتر النور"
+          placeholder="مثال: سنتر النور (اختياري)"
           autoCapitalize="words"
+          maxLength={100}
         />
 
         <FormField
@@ -152,11 +163,12 @@ export default function NewTeacherScreen() {
           value={phone}
           onChangeText={(t) => {
             setPhone(t);
-            setErrors((e) => ({ ...e, phone: "" }));
+            if (t.trim()) setPhoneError("");
           }}
           placeholder="+20 1XX XXX XXXX"
-          error={errors.phone}
+          error={phoneError}
           keyboardType="phone-pad"
+          maxLength={20}
         />
 
         <FormField
@@ -165,6 +177,7 @@ export default function NewTeacherScreen() {
           onChangeText={setAssistantName}
           placeholder="اختياري"
           autoCapitalize="words"
+          maxLength={100}
         />
 
         <FormField
@@ -173,43 +186,46 @@ export default function NewTeacherScreen() {
           onChangeText={setAssistantPhone}
           placeholder="اختياري"
           keyboardType="phone-pad"
+          maxLength={20}
         />
 
-        <View style={styles.fieldGroup}>
-          <Text style={[styles.label, { color: colors.mutedForeground }]}>
-            الحالة
-          </Text>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.statusPills}
-          >
-            {statuses.map((s) => (
-              <Pressable
-                key={s.id}
-                onPress={() => setStatusId(s.id)}
-                style={[
-                  styles.statusPill,
-                  {
-                    backgroundColor:
-                      statusId === s.id ? s.color : s.color + "18",
-                    borderColor:
-                      statusId === s.id ? s.color : s.color + "40",
-                  },
-                ]}
-              >
-                <Text
+        {statuses.length > 0 ? (
+          <View style={styles.fieldGroup}>
+            <Text style={[styles.label, { color: colors.mutedForeground }]}>
+              الحالة
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.statusPills}
+            >
+              {statuses.map((s) => (
+                <Pressable
+                  key={s.id}
+                  onPress={() => setStatusId(s.id)}
                   style={[
-                    styles.statusPillText,
-                    { color: statusId === s.id ? "#fff" : s.color },
+                    styles.statusPill,
+                    {
+                      backgroundColor:
+                        statusId === s.id ? s.color : s.color + "18",
+                      borderColor:
+                        statusId === s.id ? s.color : s.color + "40",
+                    },
                   ]}
                 >
-                  {s.name}
-                </Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        </View>
+                  <Text
+                    style={[
+                      styles.statusPillText,
+                      { color: statusId === s.id ? "#fff" : s.color },
+                    ]}
+                  >
+                    {s.name}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
 
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>
@@ -231,7 +247,11 @@ export default function NewTeacherScreen() {
               },
             ]}
             textAlignVertical="top"
+            maxLength={500}
           />
+          <Text style={[styles.charCount, { color: colors.mutedForeground }]}>
+            {notes.length}/500
+          </Text>
         </View>
       </KeyboardAwareScrollView>
     </View>
@@ -297,5 +317,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: "Cairo_400Regular",
     minHeight: 100,
+  },
+  charCount: {
+    fontSize: 11,
+    fontFamily: "Cairo_400Regular",
+    textAlign: "right",
   },
 });

@@ -24,6 +24,7 @@ export default function DashboardScreen() {
   const {
     appointments,
     loading: aptsLoading,
+    error: aptsError,
     toggleCompleted,
     deleteAppointment,
   } = useAppointments({ weekOnly: true });
@@ -31,6 +32,13 @@ export default function DashboardScreen() {
   const today = new Date();
   const dateLabel = today.toLocaleDateString("ar-EG", {
     weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
+  const weekEndDate = new Date(today);
+  weekEndDate.setDate(today.getDate() + 7);
+  const weekEndLabel = weekEndDate.toLocaleDateString("ar-EG", {
     month: "long",
     day: "numeric",
   });
@@ -100,9 +108,28 @@ export default function DashboardScreen() {
           {statsLoading ? (
             <ActivityIndicator color={colors.primary} />
           ) : stats.length === 0 ? (
-            <Text style={[styles.empty, { color: colors.mutedForeground }]}>
-              لا توجد حالات بعد
-            </Text>
+            <View
+              style={[
+                styles.emptyCard,
+                { backgroundColor: colors.card, borderColor: colors.border },
+              ]}
+            >
+              <Feather name="users" size={28} color={colors.mutedForeground} />
+              <Text style={[styles.empty, { color: colors.mutedForeground }]}>
+                لا توجد حالات بعد. أضف معلماً للبدء.
+              </Text>
+              <Pressable
+                onPress={() => router.push("/teacher/new")}
+                style={({ pressed }) => [
+                  styles.emptyBtn,
+                  { backgroundColor: colors.primary, opacity: pressed ? 0.85 : 1 },
+                ]}
+              >
+                <Text style={[styles.emptyBtnText, { color: colors.primaryForeground }]}>
+                  إضافة معلم
+                </Text>
+              </Pressable>
+            </View>
           ) : (
             pairs.map((pair, idx) => (
               <View key={idx} style={styles.kpiRow}>
@@ -128,18 +155,35 @@ export default function DashboardScreen() {
 
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              هذا الأسبوع
-            </Text>
+            <View>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                الأيام السبعة القادمة
+              </Text>
+              <Text style={[styles.sectionSub, { color: colors.mutedForeground }]}>
+                حتى {weekEndLabel}
+              </Text>
+            </View>
             <Pressable onPress={() => router.push("/(tabs)/calendar")}>
               <Text style={[styles.seeAll, { color: colors.primary }]}>
-                عرض الكل
+                عرض التقويم
               </Text>
             </Pressable>
           </View>
 
           {aptsLoading ? (
             <ActivityIndicator color={colors.primary} />
+          ) : aptsError ? (
+            <View
+              style={[
+                styles.emptyCard,
+                { backgroundColor: colors.card, borderColor: colors.border },
+              ]}
+            >
+              <Feather name="alert-circle" size={24} color={colors.destructive} />
+              <Text style={[styles.empty, { color: colors.destructive }]}>
+                {aptsError}
+              </Text>
+            </View>
           ) : appointments.length === 0 ? (
             <View
               style={[
@@ -147,14 +191,21 @@ export default function DashboardScreen() {
                 { backgroundColor: colors.card, borderColor: colors.border },
               ]}
             >
-              <Feather
-                name="calendar"
-                size={28}
-                color={colors.mutedForeground}
-              />
+              <Feather name="calendar" size={28} color={colors.mutedForeground} />
               <Text style={[styles.empty, { color: colors.mutedForeground }]}>
-                لا توجد اجتماعات هذا الأسبوع
+                لا توجد اجتماعات في الأيام السبعة القادمة
               </Text>
+              <Pressable
+                onPress={() => router.push("/appointment/new")}
+                style={({ pressed }) => [
+                  styles.emptyBtn,
+                  { backgroundColor: colors.primary, opacity: pressed ? 0.85 : 1 },
+                ]}
+              >
+                <Text style={[styles.emptyBtnText, { color: colors.primaryForeground }]}>
+                  إضافة اجتماع
+                </Text>
+              </Pressable>
             </View>
           ) : (
             appointments.map((apt) => (
@@ -208,12 +259,17 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-start",
     justifyContent: "space-between",
   },
   sectionTitle: {
     fontSize: 18,
     fontFamily: "Cairo_700Bold",
+  },
+  sectionSub: {
+    fontSize: 12,
+    fontFamily: "Cairo_400Regular",
+    marginTop: 2,
   },
   totalPill: {
     paddingHorizontal: 10,
@@ -227,6 +283,7 @@ const styles = StyleSheet.create({
   seeAll: {
     fontSize: 13,
     fontFamily: "Cairo_500Medium",
+    paddingTop: 4,
   },
   kpiRow: {
     flexDirection: "row",
@@ -243,5 +300,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: "Cairo_400Regular",
     textAlign: "center",
+  },
+  emptyBtn: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 12,
+    marginTop: 4,
+  },
+  emptyBtnText: {
+    fontSize: 14,
+    fontFamily: "Cairo_600SemiBold",
   },
 });
