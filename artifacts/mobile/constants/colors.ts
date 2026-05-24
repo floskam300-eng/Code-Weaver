@@ -1,0 +1,47 @@
+const colors = {
+  light: {
+    text: "#0F172A",
+    tint: "#0EA5E9",
+    background: "#F8FAFC",
+    foreground: "#0F172A",
+    card: "#FFFFFF",
+    cardForeground: "#0F172A",
+    primary: "#0EA5E9",
+    primaryForeground: "#FFFFFF",
+    secondary: "#F1F5F9",
+    secondaryForeground: "#0F172A",
+    muted: "#F1F5F9",
+    mutedForeground: "#64748B",
+    accent: "#0EA5E9",
+    accentForeground: "#FFFFFF",
+    destructive: "#EF4444",
+    destructiveForeground: "#FFFFFF",
+    border: "#E2E8F0",
+    input: "#E2E8F0",
+  },
+
+  dark: {
+    text: "#F1F5F9",
+    tint: "#38BDF8",
+    background: "#080E1A",
+    foreground: "#F1F5F9",
+    card: "#0F1929",
+    cardForeground: "#F1F5F9",
+    primary: "#38BDF8",
+    primaryForeground: "#080E1A",
+    secondary: "#172033",
+    secondaryForeground: "#F1F5F9",
+    muted: "#172033",
+    mutedForeground: "#64748B",
+    accent: "#38BDF8",
+    accentForeground: "#080E1A",
+    destructive: "#EF4444",
+    destructiveForeground: "#FFFFFF",
+    border: "#1A2540",
+    input: "#1A2540",
+  },
+
+  radius: 12,
+};
+
+export default colors;

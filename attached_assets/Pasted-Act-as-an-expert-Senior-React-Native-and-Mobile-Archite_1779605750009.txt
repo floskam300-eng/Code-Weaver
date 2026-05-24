@@ -1,0 +1,50 @@
+Act as an expert Senior React Native and Mobile Architecture Developer. I want to build a local, highly specialized CRM and Task Management mobile app for my sales and client-acquisition operations. 
+
+The tech stack MUST be: Expo (React Native), TypeScript, and expo-sqlite for local data persistence. The app must work 100% offline with zero external API dependencies.
+
+Please generate the complete boilerplate, folder structure, database schema, and core component architecture based on the following comprehensive specifications:
+
+---
+
+### 1. DATABASE SCHEMA (expo-sqlite)
+Design a relational database schema. Write the SQL initialization queries for the following tables:
+*   `statuses`: To support Dynamic Statuses. Fields: `id` (PK), `name` (TEXT, unique), `color` (TEXT, hex code), `sort_order` (INTEGER).
+*   `teachers`: Fields: `id` (PK), `name` (TEXT), `subject` (TEXT, nullable), `center_name` (TEXT, nullable), `phone` (TEXT), `assistant_name` (TEXT, nullable), `assistant_phone` (TEXT, nullable), `status_id` (FK linking to `statuses`), `notes` (TEXT, nullable), `created_at` (TIMESTAMP).
+*   `appointments`: Fields: `id` (PK), `teacher_id` (FK linking to `teachers`), `title` (TEXT), `appointment_date` (DATETIME), `is_completed` (INTEGER, 0 or 1), `notes` (TEXT, nullable).
+
+Provide seed data for the `statuses` table to get started, such as: "Targeted", "Contacted Assistant", "Follow-up Needed", "Postponed to New Academic Year", "Meeting Scheduled", "Active Subscriber".
+
+---
+
+### 2. CORE FEATURES & SCREENS
+
+#### A. Dashboard & Analytics Screen
+*   **KPI Counters:** Grid showing the total number of teachers inside each dynamic status dynamically (fetched via GROUP BY query).
+*   **Weekly Agenda:** A section pulling all appointments scheduled for the current week.
+*   **Quick Actions:** Button to quickly add a new teacher.
+
+#### B. Dynamic Statuses Management Screen
+*   A CRUD interface where I can add, edit, or delete statuses, and assign a unique color to each status. Deleting a status should prompt a migration/reassignment of existing teachers.
+
+#### C. Teacher Management (CRUD)
+*   **Add/Edit Form:** Form with validation for Name, Subject, Center Name, Phone Number, Assistant Name, Assistant Phone Number, Status Dropdown (dynamic), and a rich Notes text area.
+*   **Teacher Directory & Advanced Filters:** A list view displaying teachers. Must include quick filters by:
+    1. Dynamic Status (using pills/tabs).
+    2. Center Name (Search/Filter).
+    3. Subject (Search/Filter).
+*   **Teacher Card Actions:** 
+    *   Display all teacher details clearly, including notes.
+    *   Direct Call Action: Integrate `expo-linking` to initiate a phone call directly when clicking the Call icon next to the teacher's phone or the assistant's phone (`Linking.openURL('tel:${phone}')`).
+
+#### D. Local Calendar & Task Scheduling Screen
+*   A calendar view (using `react-native-calendars` or a clean custom date-picker list) showing scheduled meetings.
+*   **Local Notifications:** When adding an appointment, schedule a local notification using `expo-notifications` to trigger a reminder on the device at the exact meeting time, working completely offline.
+
+---
+
+### 3. ARCHITECTURE & CODE QUALITY REQUIREMENTS
+*   **State Management / Hooks:** Use clean Custom Hooks (e.g., `useDatabase`, `useTeachers`, `useStatuses`) to abstract SQLite operations from the UI components.
+*   **Folder Structure:** Provide a standard Expo project layout (components, screens, context/hooks, database).
+*   **Styling:** Use Tailwind (via NativeWind) or clean StyleSheet with a dark/light modern UI design suitable for quick logging while walking outside in the street.
+
+Please start by giving me the Project Folder Structure, the SQLite Database Helper setup (`db.ts`), and the Custom Hooks for managing the Dynamic Statuses and Teachers.
