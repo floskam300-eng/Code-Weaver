@@ -8,15 +8,15 @@ export default function NotFoundScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Oops!" }} />
+      <Stack.Screen options={{ title: "الصفحة غير موجودة" }} />
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <Text style={[styles.title, { color: colors.foreground }]}>
-          This screen doesn&apos;t exist.
+          هذه الصفحة غير موجودة.
         </Text>
 
         <Link href="/" style={styles.link}>
           <Text style={[styles.linkText, { color: colors.primary }]}>
-            Go to home screen!
+            العودة إلى الصفحة الرئيسية
           </Text>
         </Link>
       </View>
@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: "bold",
+    fontFamily: "Cairo_700Bold",
+    textAlign: "center",
   },
   link: {
     marginTop: 15,
@@ -41,5 +42,6 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
+    fontFamily: "Cairo_500Medium",
   },
 });

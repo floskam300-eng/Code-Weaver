@@ -1,10 +1,4 @@
-import {
-  Cairo_400Regular,
-  Cairo_500Medium,
-  Cairo_600SemiBold,
-  Cairo_700Bold,
-  useFonts,
-} from "@expo-google-fonts/cairo";
+import { useFonts } from "expo-font";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -42,15 +36,14 @@ function RootLayoutNav() {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Cairo_400Regular,
-    Cairo_500Medium,
-    Cairo_600SemiBold,
-    Cairo_700Bold,
-    // Aliases to avoid breaking files with hardcoded 'Inter' fonts
-    Inter_400Regular: Cairo_400Regular,
-    Inter_500Medium: Cairo_500Medium,
-    Inter_600SemiBold: Cairo_600SemiBold,
-    Inter_700Bold: Cairo_700Bold,
+    Cairo_400Regular: require("../assets/fonts/Cairo_400Regular.ttf"),
+    Cairo_500Medium: require("../assets/fonts/Cairo_500Medium.ttf"),
+    Cairo_600SemiBold: require("../assets/fonts/Cairo_600SemiBold.ttf"),
+    Cairo_700Bold: require("../assets/fonts/Cairo_700Bold.ttf"),
+    Inter_400Regular: require("../assets/fonts/Cairo_400Regular.ttf"),
+    Inter_500Medium: require("../assets/fonts/Cairo_500Medium.ttf"),
+    Inter_600SemiBold: require("../assets/fonts/Cairo_600SemiBold.ttf"),
+    Inter_700Bold: require("../assets/fonts/Cairo_700Bold.ttf"),
   });
 
   useEffect(() => {

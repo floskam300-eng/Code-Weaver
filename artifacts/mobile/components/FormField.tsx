@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontFamily: "Inter_500Medium",
+    fontFamily: "Cairo_500Medium",
   },
   input: {
     borderRadius: 12,
@@ -61,10 +61,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Cairo_400Regular",
   },
   error: {
     fontSize: 12,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Cairo_400Regular",
   },
 });
